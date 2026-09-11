@@ -2,13 +2,326 @@ body {
     font-family: arial, sans-serif;
 }
 
+/* ==========================================================================
+   Panneau « site d'alunissage » — HUD d'exploration lunaire
+   Affiché par-dessus le canvas 3D, ancré sur le bord gauche de l'écran.
+   ========================================================================== */
+
+:root {
+    --ls-void: #04060c;
+    --ls-panel-top: rgba(16, 24, 40, 0.78);
+    --ls-panel-bottom: rgba(6, 9, 18, 0.88);
+    --ls-line: rgba(150, 195, 255, 0.22);
+    --ls-glow: #7fd6ff;   /* cyan « télémétrie » */
+    --ls-accent: #ffb24d; /* ambre « mission patch » */
+    --ls-text: #e9eefb;
+    --ls-muted: #93a5c4;
+    --ls-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
 .landing-site {
+    position: fixed;
+    z-index: 10;
+    top: 2rem;
+    left: clamp(0.75rem, 2.5vw, 2rem);
+
+    width: clamp(17rem, 26vw, 23rem);
+    max-height: min(78dvh, 40rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 1.5rem 1.4rem 1.6rem;
+    color: var(--ls-text);
+    font-family: var(--ls-mono);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+
+    border: 1px solid var(--ls-line);
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        0 1.5rem 3.5rem rgba(0, 0, 0, 0.75),
+        0 0 2.5rem -0.75rem rgba(127, 214, 255, 0.35),
+        inset 0 1px 0 rgba(190, 225, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+
+    background-image:
+        /* liseré lumineux supérieur */
+        linear-gradient(90deg, transparent, var(--ls-glow) 18%, var(--ls-accent) 62%, transparent),
+        /* halo d'ambiance */
+        radial-gradient(120% 70% at 0% 0%, rgba(127, 214, 255, 0.16), transparent 60%),
+        /* scanlines */
+        repeating-linear-gradient(180deg, rgba(190, 225, 255, 0.045) 0 1px, transparent 1px 4px),
+        /* fond du panneau */
+        linear-gradient(160deg, var(--ls-panel-top), var(--ls-panel-bottom));
+    background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+    background-size: 100% 2px, 100% 10rem, auto, auto;
+    background-position: top left, top left, top left, top left;
+    background-attachment: scroll, scroll, local, scroll;
+
+    animation: ls-panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(127, 214, 255, 0.45) transparent;
+}
+
+@keyframes ls-panel-in {
+    from {
+        opacity: 0;
+        transform: translateX(-1.75rem) scale(0.975);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+.landing-site::-webkit-scrollbar {
+    width: 8px;
+}
+
+.landing-site::-webkit-scrollbar-thumb {
+    background-color: rgba(127, 214, 255, 0.4);
+    border-radius: 99px;
+}
+
+/* --- Titre de mission ---------------------------------------------------- */
+
+.landing-site h2 {
+    position: relative;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.75rem;
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 1.25rem rgba(127, 214, 255, 0.55);
+}
+
+.landing-site h2::after {
+    content: "";
     position: absolute;
-    top: 10px;
-    left: 10px;
-    border: 1px solid white;
-    background-color: black;
-    padding: 1rem;
-    color: white;
-    width: 25dvw;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ls-accent), rgba(127, 214, 255, 0.5) 45%, transparent);
+}
+
+.landing-site h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ls-accent);
+}
+
+/* --- Contenu ------------------------------------------------------------- */
+
+.landing-site p {
+    margin-bottom: 0.5rem;
+    color: var(--ls-muted);
+}
+
+.landing-site p:last-child {
+    margin-bottom: 0;
+}
+
+.landing-site strong,
+.landing-site b {
+    font-weight: 700;
+    color: var(--ls-text);
+}
+
+.landing-site em,
+.landing-site i {
+    font-style: italic;
+    color: var(--ls-text);
+}
+
+.landing-site small {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(147, 165, 196, 0.75);
+}
+
+.landing-site hr {
+    height: 1px;
+    margin: 1.1rem 0;
+    border: 0;
+    background: linear-gradient(90deg, var(--ls-line), transparent);
+}
+
+/* Listes : puces « balise de repérage » */
+.landing-site ul,
+.landing-site ol {
+    margin: 0.5rem 0 0.75rem;
+    padding-left: 1.1rem;
+    color: var(--ls-muted);
+}
+
+.landing-site ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.landing-site ul li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.landing-site ul li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0.15rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ls-glow);
+    box-shadow: 0 0 0.5rem var(--ls-glow);
+}
+
+.landing-site ol {
+    list-style: decimal-leading-zero;
+}
+
+.landing-site ol li {
+    margin-bottom: 0.3rem;
+}
+
+.landing-site ol li::marker {
+    color: var(--ls-accent);
+}
+
+/* Fiches techniques clé / valeur */
+.landing-site dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.9rem;
+    margin: 0.75rem 0;
+}
+
+.landing-site dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(147, 165, 196, 0.8);
+}
+
+.landing-site dd {
+    color: var(--ls-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.landing-site table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.landing-site th,
+.landing-site td {
+    padding: 0.35rem 0.5rem 0.35rem 0;
+    text-align: left;
+    border-bottom: 1px solid rgba(150, 195, 255, 0.12);
+}
+
+.landing-site th {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ls-accent);
+}
+
+.landing-site img {
+    display: block;
+    width: 100%;
+    margin: 0.75rem 0;
+    border: 1px solid var(--ls-line);
+    border-radius: 8px;
+    filter: saturate(0.85) contrast(1.05);
+}
+
+/* --- Liens --------------------------------------------------------------- */
+
+.landing-site a {
+    color: var(--ls-glow);
+    text-decoration: none;
+    padding-bottom: 2px;
+    background-image: linear-gradient(90deg, var(--ls-glow), var(--ls-accent));
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    transition: background-size 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.landing-site a:hover,
+.landing-site a:focus-visible {
+    color: #fff;
+    background-size: 100% 1px;
+    text-shadow: 0 0 0.9rem rgba(127, 214, 255, 0.8);
+}
+
+.landing-site a:focus-visible {
+    outline: 1px solid var(--ls-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* --- Boutons éventuels (fermeture, actions…) ----------------------------- */
+
+.landing-site button {
+    font: inherit;
+    cursor: pointer;
+    padding: 0.45rem 1rem;
+    color: var(--ls-text);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(127, 214, 255, 0.08);
+    border: 1px solid var(--ls-line);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.landing-site button:hover,
+.landing-site button:focus-visible {
+    background: rgba(127, 214, 255, 0.18);
+    border-color: rgba(127, 214, 255, 0.5);
+    box-shadow: 0 0 1.25rem -0.35rem var(--ls-glow);
+}
+
+/* --- Écrans étroits : le panneau passe en bas ---------------------------- */
+
+@media (max-width: 40rem) {
+    .landing-site {
+        top: auto;
+        bottom: 0.75rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        width: auto;
+        translate: none;
+        max-height: 45dvh;
+        padding: 1.15rem 1.1rem 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-site {
+        animation-duration: 0.01ms;
+    }
+
+    .landing-site a,
+    .landing-site button {
+        transition: none;
+    }
 }

@@ -129,7 +129,7 @@ renderer.setAnimationLoop(() => {
   controls.update();
 
   // Rotate Moon on its axis
-  //moon.rotation.y += 0.001;
+  moon.rotation.y += 0.001;
 
   renderer.render(scene, camera);
 });
