@@ -1,10 +1,10 @@
 export interface LandingSite {
   id: string;
   name: string;
-  group: string;
+  color: string;
   year: number;
   lat: number;
   lon: number;
-  notes: string;
+  flag: string;
   wikipedia: string;
 }
