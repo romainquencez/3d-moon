@@ -6,12 +6,14 @@ import {MOON_RADIUS} from "@/functions/createMoon.ts";
 import latLongToVector3 from "@/functions/latLongToVector3.ts";
 import type {LandingSite} from "@/interfaces.ts";
 
+export const FLAG_POLE_HEIGHT: number = MOON_RADIUS * 0.08; // exagéré volontairement (voir note plus bas)
+
 export default function createFlag(landingSite: LandingSite): Group<Object3DEventMap> {
   const flagPosition = latLongToVector3(landingSite.lat, landingSite.lon, MOON_RADIUS);
   const flagUp = flagPosition.clone().normalize(); // = la normale de la surface à cet endroit précis
 
   // --- Hampe + tissu ---
-  const poleHeight = MOON_RADIUS * 0.08; // exagéré volontairement (voir note plus bas)
+  const poleHeight = FLAG_POLE_HEIGHT;
   const poleRadius = poleHeight * 0.015;
 
   const poleGeometry = new CylinderGeometry(poleRadius, poleRadius, poleHeight, 8);
@@ -36,6 +38,7 @@ export default function createFlag(landingSite: LandingSite): Group<Object3DEven
   flagMesh.userData = landingSite;
 
   const flagGroup = new Group();
+  flagGroup.userData = landingSite; // permet de retrouver le site en cliquant sur la hampe
   flagGroup.add(pole, flagMesh);
 
   // oriente le groupe pour que la hampe (axe local Y) pointe le long de la normale à la surface à cet endroit
