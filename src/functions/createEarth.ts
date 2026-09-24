@@ -16,7 +16,7 @@ export default function createEarth(scene: Scene<Object3DEventMap>) {
 
   // texture
   const textureLoader = new TextureLoader();
-  const texture = textureLoader.load('/earthday.jpg');
+  const texture = textureLoader.load(`${import.meta.env.BASE_URL}earthday.jpg`);
   texture.colorSpace = SRGBColorSpace;
 
   const geometry = new SphereGeometry(radius, 64, 54);

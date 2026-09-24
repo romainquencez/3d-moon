@@ -25,7 +25,7 @@ export default function createFlag(landingSite: LandingSite): Group<Object3DEven
   const flagHeight = poleHeight * 0.4;
 
   const textureLoader = new TextureLoader();
-  const flagTexture = textureLoader.load(`/${landingSite.flag}.png`);
+  const flagTexture = textureLoader.load(`${import.meta.env.BASE_URL}${landingSite.flag}.png`);
   flagTexture.colorSpace = SRGBColorSpace;
 
   const flagMaterial = new MeshBasicMaterial({

@@ -8,12 +8,12 @@ export const MOON_RADIUS: number = 1.7;
 export default function createMoon(scene: Scene<Object3DEventMap>) {
   // Displacement map
   const displacementTextureLoader = new TextureLoader();
-  const displacementTex = displacementTextureLoader.load('/ldem_3_8bit.jpg');
+  const displacementTex = displacementTextureLoader.load(`${import.meta.env.BASE_URL}ldem_3_8bit.jpg`);
   displacementTex.colorSpace = NoColorSpace; // Non-color data
 
   // texture
   const textureLoader = new TextureLoader();
-  const texture = textureLoader.load('/moon.jpg');
+  const texture = textureLoader.load(`${import.meta.env.BASE_URL}moon.jpg`);
   texture.colorSpace = SRGBColorSpace;
   const geometry = new SphereGeometry(MOON_RADIUS, 256, 256);
   const material = new MeshPhongMaterial({

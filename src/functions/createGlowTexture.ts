@@ -6,6 +6,7 @@ export default function createGlowTexture() {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context not available');
 
   const gradient = ctx.createRadialGradient(
     size / 2, size / 2, 0,       // centre, rayon 0

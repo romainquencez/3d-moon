@@ -1,6 +1,6 @@
 import {AmbientLight, SphereGeometry, MeshBasicMaterial, Mesh, DirectionalLight, Scene, type Object3DEventMap} from "three";
 import {SCENE_UNITS_PER_KM} from "@/constants.ts";
-import {Lensflare, LensflareElement} from "three/examples/jsm/objects/Lensflare";
+import {Lensflare, LensflareElement} from "three/examples/jsm/objects/Lensflare.js";
 import createGlowTexture from "@/functions/createGlowTexture.ts";
 import {MOON_RADIUS} from "@/functions/createMoon.ts";
 
