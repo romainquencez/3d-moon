@@ -2,6 +2,8 @@
 
 Une Lune interactive en 3D pour explorer **27 sites d’alunissage**, de 1966 à 2025. Chaque site est marqué d’un drapeau : cliquez dessus pour découvrir la mission.
 
+<img width="1511" height="752" alt="Capture d’écran 2026-12-26 à 17 49 24" src="https://github.com/user-attachments/assets/a1884e5a-f6f8-4f14-9e88-d15a4579e01d" />
+
 ## Fonctionnalités
 
 - Lune texturée avec relief (cartes de déplacement et de bosselage)
