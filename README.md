@@ -1,42 +1,74 @@
-# 3d-moon
+# 🌕 3d-moon
 
-This template should help get you started developing with Vue 3 in Vite.
+Une Lune interactive en 3D pour explorer **27 sites d’alunissage**, de 1966 à 2025. Chaque site est marqué d’un drapeau : cliquez dessus pour découvrir la mission.
 
-## Recommended IDE Setup
+## Fonctionnalités
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Lune texturée avec relief (cartes de déplacement et de bosselage)
+- Drapeaux plantés perpendiculairement à la surface, aux coordonnées de chaque site
+- Fiche de mission : date, agence, lieu, coordonnées, équipage (missions habitées), résumé et lien Wikipédia
+- Halo pulsant autour du drapeau sélectionné
+- Terre et Soleil à l’échelle de la Lune (tailles et distances), reflet d’objectif et fond étoilé
+- Rotation automatique jusqu’à la première interaction
 
-## Recommended Browser Setup
+## Commandes
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+| Action | Effet |
+| --- | --- |
+| Glisser (clic gauche) | Tourner autour de la Lune |
+| Molette | Zoomer |
+| Glisser (clic droit) | Déplacer la vue |
+| Clic sur un drapeau | Afficher la fiche de la mission |
+| Clic ailleurs sur la scène | Fermer la fiche |
 
-## Type Support for `.vue` Imports in TS
+## Missions représentées
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+| Pays | Missions | Sites |
+| --- | --- | --- |
+| États-Unis | Apollo, Surveyor, IM-1, IM-2, Blue Ghost 1 | 14 |
+| URSS | Luna | 7 |
+| Chine | Chang’e 3 à 6 | 4 |
+| Inde | Chandrayaan-3 | 1 |
+| Japon | SLIM | 1 |
 
-## Customize configuration
+## Stack technique
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+[Vue 3](https://vuejs.org/), [Three.js](https://threejs.org/), TypeScript et [Vite](https://vite.dev/).
 
-## Project Setup
+## Installation
+
+Prérequis : Node.js `^22.18.0` ou `>=24.12.0`.
 
 ```sh
+git clone https://github.com/romainquencez/3d-moon.git
+cd 3d-moon
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+| Script | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Vérification des types et build de production |
+| `npm run preview` | Prévisualisation du build |
+| `npm run type-check` | Vérification des types seule |
 
-```sh
-npm run build
+## Structure du projet
+
 ```
+public/          textures et drapeaux
+src/
+├── App.vue        scène, interactions et fiche de mission
+├── constants.ts   liste des sites d’alunissage
+├── interfaces.ts  type LandingSite
+└── functions/     Lune, Terre, Soleil, étoiles, drapeaux, halo…
+```
+
+## Ajouter un site
+
+1. Ajoutez une entrée à `LANDING_SITES` dans `src/constants.ts`, en suivant l’interface `LandingSite`.
+2. Pour un nouveau pays, placez son drapeau au format PNG dans `public/`. Le champ `flag` correspond au nom du fichier, sans l’extension.
+
+## Crédits
+
+Relief lunaire : [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA’s Scientific Visualization Studio.
